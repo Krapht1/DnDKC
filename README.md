@@ -12,7 +12,7 @@ Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&
 ├── dados.js              → mesa de dados, compartida por todas las páginas
 ├── assets/
 │   ├── portada.jpg       → imagen de la portada
-│   ├── pj1.png … pj5.png → retratos
+│   ├── pj1.jpg … pj5.jpg → retratos
 │   ├── map.png           → mapa
 │   ├── fonts/            → tipografías
 │   └── ui/               → íconos
@@ -26,7 +26,7 @@ Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&
 
 ## Reemplazar los retratos
 
-Subí la imagen nueva como `assets/pjN.png` y se actualiza en la tarjeta y en la ficha. Conviene mantener la proporción actual (412×500 px), con la cara en la mitad de arriba.
+Subí la imagen nueva como `assets/pjN.jpg` y se actualiza en la tarjeta y en la ficha. Conviene mantener el tamaño actual (800×1200 px, vertical 2:3), con la cara en el tercio de arriba.
 
 ## El mapa
 

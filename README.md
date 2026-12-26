@@ -21,10 +21,8 @@ Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&
 
 ## Editar contenido
 
-1. Abrí `index.html` y completá el gancho de la oneshot y la fecha. El nombre y la raza de cada personaje van en tres lugares: el tablón de `index.html`, su tarjeta en `personajes.html` y su ficha.
-2. Abrí cada archivo en `personajes/` y reemplazá todo lo marcado como `EDITAR` o `Nombre del PJ N`: características, salvaciones, habilidades, trasfondo (rasgo/ideal/vínculo/defecto), equipo y rasgos de clase.
-3. Si un personaje lanza conjuros, copiá la sección "Conjuros" de `personaje-2.html` a su ficha.
-4. Borrá el aviso `<p class="aviso">…</p>` de cada ficha una vez completada.
+- **Aventura:** en `index.html` faltan el gancho de la partida y la fecha (marcados con `EDITAR`). El nombre de quien dirige está en el pie de todas las páginas.
+- **Personajes:** los cinco son de nivel 3, con reglas de D&D 5e (2014): conjunto estándar de características y PG promedio. Si cambiás un nombre o un dato, actualizalo en su ficha, en su tarjeta de `personajes.html` y en el tablón de `index.html`.
 
 ## Reemplazar los retratos
 

@@ -1,45 +1,38 @@
-# El Comite de Sangre Fría — Oneshot
+# El Comité de Sangre Fría — Oneshot
 
-Landing + fichas de personaje para una sesión única de D&D 5e. Sitio 100% estático (HTML/CSS puro, sin build ni dependencias), listo para GitHub Pages, Netlify o Cloudflare Pages.
+Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&D 5e. Sitio 100% estático (HTML, CSS y un poco de JavaScript, sin build ni dependencias), listo para GitHub Pages, Netlify o Cloudflare Pages.
 
 ## Estructura
 
 ```
-├── index.html                    → landing (tablón con las 5 fichas)
-├── style.css                     → estilos compartidos (paleta, tipografías, componentes)
+├── index.html            → Aventura (portada, datos de la sesión, tablón)
+├── personajes.html       → tarjetas de los 5 personajes
+├── mapa.html             → mapa con marcadores y lista de lugares
+├── style.css             → estilos compartidos (paleta en :root)
+├── dados.js              → mesa de dados, compartida por todas las páginas
 ├── assets/
-│   └── pj1.svg … pj5.svg         → retratos placeholder (reemplazar por fotos reales)
-└── personajes/
-    ├── personaje-1.html          → ficha sin conjuros (marcial)
-    ├── personaje-2.html          → ficha con sección "Conjuros" (lanzador)
-    ├── personaje-3.html
-    ├── personaje-4.html
-    └── personaje-5.html
+│   ├── portada.jpg       → imagen de la portada
+│   ├── pj1.png … pj5.png → retratos
+│   ├── map.png           → mapa
+│   ├── fonts/            → tipografías
+│   └── ui/               → íconos
+└── personajes/           → ficha completa de cada personaje
 ```
 
 ## Editar contenido
 
-1. Abrí `index.html` y completá el gancho de la oneshot (sistema, duración, nivel, fecha) y el nombre/clase de cada personaje en las tarjetas del tablón.
+1. Abrí `index.html` y completá el gancho de la oneshot y la fecha. El nombre y la raza de cada personaje van en tres lugares: el tablón de `index.html`, su tarjeta en `personajes.html` y su ficha.
 2. Abrí cada archivo en `personajes/` y reemplazá todo lo marcado como `EDITAR` o `Nombre del PJ N`: características, salvaciones, habilidades, trasfondo (rasgo/ideal/vínculo/defecto), equipo y rasgos de clase.
-3. Si un personaje lanza conjuros, copiá la sección `<section class="sheet-panel"><h2>Conjuros</h2>…` de `personaje-2.html` a su ficha.
-4. Borrá el aviso `<p class="placeholder-note">…</p>` de cada ficha una vez completada.
+3. Si un personaje lanza conjuros, copiá la sección "Conjuros" de `personaje-2.html` a su ficha.
+4. Borrá el aviso `<p class="aviso">…</p>` de cada ficha una vez completada.
 
 ## Reemplazar los retratos
 
-Cada personaje usa una sola imagen, referenciada como `assets/pjN.png` tanto en la tarjeta del tablón (`index.html`) como en el encabezado de su ficha (`personajes/personaje-N.html`) — subí un solo archivo por personaje y se actualiza en los dos lugares.
-
-- **Formato:** PNG (también sirve JPG, solo cambiá la extensión en el `src` de ambos archivos).
-- **Dimensiones:** cuadrado, recomendado **500×500px o más** (mínimo 300×300px). Se recorta automáticamente en círculo, así que centrá la cara/el sujeto en el medio de la imagen.
-- Los `.svg` que vienen en `assets/` son siluetas de referencia — podés borrarlos una vez que subas las fotos reales.
+Subí la imagen nueva como `assets/pjN.png` y se actualiza en la tarjeta y en la ficha. Conviene mantener la proporción actual (412×500 px), con la cara en la mitad de arriba.
 
 ## El mapa
 
-Hay una página propia para el mapa: `mapa.html`, enlazada desde el botón "🗺 Ver el mapa" en la landing.
-
-- La imagen se referencia como `assets/map.png` (ajustá el nombre/extensión en el `<img>` de `mapa.html` si tu archivo se llama distinto, por ejemplo `.jpg`).
-- No hay una medida obligatoria: la imagen ocupa el ancho del contenedor (hasta ~1080px) y se ajusta sola en alto. Cuanto más grande y nítida la subas, mejor se ve al hacer zoom.
-- Editá o borrá el texto "EDITAR — pie de foto o leyenda del mapa" debajo de la imagen, según necesites.
-- Está pensado para más adelante sumar un menú lateral que permita ver el mapa junto con la ficha de un personaje seleccionado — por ahora es una página simple con solo el mapa.
+La imagen es `assets/map.png`. Cada marcador es un `<button class="marcador">` de `mapa.html`: `left` y `top` son porcentajes de la imagen, y `data-lugar` lo une con el nombre de la lista. El tono rojizo lo pone `style.css` (bloque "Mapa"); la imagen original no cambia.
 
 ## Desplegar en GitHub Pages
 

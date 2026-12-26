@@ -8,100 +8,113 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <a class="back-link" href="../index.html">← Volver al tablón</a>
+<header class="nav">
+  <a class="marca" href="../index.html">
+    <span class="emblema"><img src="../assets/ui/die-marca.svg" width="23" height="23" alt=""></span>
+    <span><strong>El Comité de Sangre Fría</strong><small>D&amp;D / ONE-SHOT</small></span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="../index.html"><img src="../assets/ui/book.svg" width="16" height="16" alt="">Aventura</a>
+    <a href="../personajes.html" class="activa" aria-current="page"><img src="../assets/ui/people-activo.svg" width="16" height="16" alt="">Personajes</a>
+    <a href="../mapa.html"><img src="../assets/ui/map.svg" width="16" height="16" alt="">Mapa</a>
+  </nav>
+  <div class="sistema"><span><img src="../assets/ui/spark.svg" width="14" height="14" alt="">D&amp;D 5E</span></div>
+</header>
 
-  <p class="placeholder-note">PLANTILLA — reemplazá cada campo marcado con "EDITAR" por los datos reales. Foto: subí un PNG cuadrado (recomendado 500×500px o más) en <code>assets/pj3.png</code>.</p>
+<div class="cuerpo">
+  <main class="principal">
+    <a class="volver" href="../personajes.html">← Volver a los personajes</a>
 
-  <header class="sheet-header">
-    <div class="sheet-portrait"><img src="../assets/pj3.png" alt="Retrato de Nombre del PJ 3"></div>
-    <div class="sheet-heading">
-      <h1>Nombre del PJ 3</h1>
-      <p class="race-class">Raza · Clase Nivel 3</p>
-    </div>
-  </header>
+    <p class="aviso">PLANTILLA — reemplazá cada campo marcado con "EDITAR" por los datos reales. El retrato es <code>assets/pj3.png</code>.</p>
 
-  <section class="sheet-panel">
-    <h2>Características</h2>
-    <div class="abilities">
-      <div class="ability-medal"><span class="label">Fue</span><span class="score">16</span><span class="mod">+3</span></div>
-      <div class="ability-medal"><span class="label">Des</span><span class="score">12</span><span class="mod">+1</span></div>
-      <div class="ability-medal"><span class="label">Con</span><span class="score">14</span><span class="mod">+2</span></div>
-      <div class="ability-medal"><span class="label">Int</span><span class="score">10</span><span class="mod">0</span></div>
-      <div class="ability-medal"><span class="label">Sab</span><span class="score">11</span><span class="mod">0</span></div>
-      <div class="ability-medal"><span class="label">Car</span><span class="score">13</span><span class="mod">+1</span></div>
-    </div>
+    <header class="cabecera">
+      <img src="../assets/pj3.png" width="412" height="500" style="height:auto" alt="Retrato de Nombre del PJ 3">
+      <div>
+        <p class="antetitulo">Raza · Druida · Nivel 3</p>
+        <h1>Nombre del PJ 3</h1>
+        <ul class="combate">
+          <li>28<small>Puntos de golpe</small></li>
+          <li>16<small>Armadura</small></li>
+          <li>+1<small>Iniciativa</small></li>
+          <li>30 pies<small>Velocidad</small></li>
+          <li>+2<small>Competencia</small></li>
+        </ul>
+      </div>
+    </header>
 
-    <div class="stat-row" style="margin-top:26px;">
-      <div class="stat-chip"><span class="label">Puntos de golpe</span><span class="value">28</span></div>
-      <div class="stat-chip"><span class="label">Clase de armadura</span><span class="value">16</span></div>
-      <div class="stat-chip"><span class="label">Iniciativa</span><span class="value">+1</span></div>
-      <div class="stat-chip"><span class="label">Velocidad</span><span class="value">30 pies</span></div>
-      <div class="stat-chip"><span class="label">Bonif. competencia</span><span class="value">+2</span></div>
-    </div>
-  </section>
-
-  <section class="sheet-panel">
-    <h2>Tiradas de salvación y habilidades</h2>
-    <div class="two-col">
-      <ul class="list-plain">
-        <li><span>Fuerza</span><span>+5</span></li>
-        <li><span>Destreza</span><span>+1</span></li>
-        <li><span>Constitución</span><span>+4</span></li>
-        <li><span>Inteligencia</span><span>0</span></li>
-        <li><span>Sabiduría</span><span>0</span></li>
-        <li><span>Carisma</span><span>+1</span></li>
+    <section class="panel">
+      <p class="antetitulo">Base</p>
+      <h2>Características</h2>
+      <ul class="caracteristicas">
+        <li><small>FUE</small><strong>16</strong><span>+3</span></li><li><small>DES</small><strong>12</strong><span>+1</span></li><li><small>CON</small><strong>14</strong><span>+2</span></li><li><small>INT</small><strong>10</strong><span>0</span></li><li><small>SAB</small><strong>11</strong><span>0</span></li><li><small>CAR</small><strong>13</strong><span>+1</span></li>
       </ul>
-      <ul class="list-plain">
-        <li><span>Atletismo</span><span>+5</span></li>
-        <li><span>Intimidar</span><span>+3</span></li>
-        <li><span>Percepción</span><span>+2</span></li>
-        <li><span>Supervivencia</span><span>+2</span></li>
-        <li><span>EDITAR habilidad</span><span>+0</span></li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="sheet-panel">
-    <h2>Trasfondo</h2>
-    <div class="lore">
-      <p>
-        EDITAR: historia breve del personaje — de dónde viene, por qué está en este convite,
-        qué lo mueve. Dos o tres párrafos alcanzan para dar contexto en la mesa.
-      </p>
-      <p>EDITAR: un vínculo, un secreto o un objetivo personal para esta oneshot.</p>
+    <div class="dos-columnas">
+      <section class="panel">
+        <p class="antetitulo">Tiradas</p>
+        <h2>Salvaciones</h2>
+        <ul class="lista">
+          <li><span>Fuerza</span><span>+5</span></li>
+          <li><span>Destreza</span><span>+1</span></li>
+          <li><span>Constitución</span><span>+4</span></li>
+          <li><span>Inteligencia</span><span>0</span></li>
+          <li><span>Sabiduría</span><span>0</span></li>
+          <li><span>Carisma</span><span>+1</span></li>
+        </ul>
+      </section>
+      <section class="panel">
+        <p class="antetitulo">Tiradas</p>
+        <h2>Habilidades</h2>
+        <ul class="lista">
+          <li><span>Atletismo</span><span>+5</span></li>
+          <li><span>Intimidar</span><span>+3</span></li>
+          <li><span>Percepción</span><span>+2</span></li>
+          <li><span>Supervivencia</span><span>+2</span></li>
+          <li><span>EDITAR habilidad</span><span>+0</span></li>
+        </ul>
+      </section>
     </div>
-    <div class="tag-row">
-      <span class="tag">Rasgo: EDITAR</span>
-      <span class="tag">Ideal: EDITAR</span>
-      <span class="tag">Vínculo: EDITAR</span>
-      <span class="tag">Defecto: EDITAR</span>
+
+    <section class="panel">
+      <p class="antetitulo">Historia</p>
+      <h2>Trasfondo</h2>
+        <p>EDITAR: historia breve del personaje — de dónde viene, por qué está en este comité, qué lo mueve. Dos o tres párrafos alcanzan para dar contexto en la mesa.</p>
+        <p>EDITAR: un vínculo, un secreto o un objetivo personal para esta oneshot.</p>
+      <ul class="rasgos"><li>Rasgo: EDITAR</li><li>Ideal: EDITAR</li><li>Vínculo: EDITAR</li><li>Defecto: EDITAR</li></ul>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="panel">
+        <p class="antetitulo">Inventario</p>
+        <h2>Equipo</h2>
+        <p class="objeto"><strong>EDITAR — Arma principal</strong><span>Daño 1d8 + 3 · Tipo de daño EDITAR</span></p>
+        <p class="objeto"><strong>EDITAR — Objeto o reliquia</strong><span>Descripción corta del objeto</span></p>
+      </section>
+      <section class="panel">
+        <p class="antetitulo">Clase y raza</p>
+        <h2>Rasgos y acciones</h2>
+        <ul class="lista">
+          <li><span>EDITAR rasgo de clase</span><span>Nivel 3</span></li>
+          <li><span>EDITAR rasgo de raza</span><span>—</span></li>
+        </ul>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <section class="sheet-panel">
-    <h2>Equipo</h2>
-    <div class="item-card">
-      <span class="item-name">EDITAR — Arma principal</span>
-      <span class="item-meta">Daño 1d8 + 3 · Tipo de daño EDITAR</span>
-    </div>
-    <div class="item-card">
-      <span class="item-name">EDITAR — Objeto o reliquia</span>
-      <span class="item-meta">Descripción corta del objeto</span>
-    </div>
-  </section>
+  <aside class="lateral">
+    <section class="dados" data-raiz="../" aria-label="Mesa de dados"></section>
 
-  <section class="sheet-panel">
-    <h2>Rasgos y acciones</h2>
-    <ul class="list-plain">
-      <li><span>EDITAR rasgo de clase</span><span>Nivel 3</span></li>
-      <li><span>EDITAR rasgo de raza</span><span>—</span></li>
-    </ul>
-  </section>
-
-  <a class="back-link" href="../index.html">← Volver al tablón</a>
-
+  </aside>
 </div>
+
+<footer class="pie">
+  <span class="pie-marca"><img src="../assets/ui/spark.svg" width="14" height="14" alt="">El Comité de Sangre Fría</span>
+  <span class="pie-nota">Preparado para la mesa · EDITAR nombre del director de juego</span>
+  <span class="pie-pagina">02 / 03  ·  Ficha 3</span>
+</footer>
+
+<script src="../dados.js"></script>
 </body>
 </html>

@@ -3,27 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Convite de Sangre Fría — Mapa</title>
+<title>El Comité de Sangre Fría — Mapa</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <a class="back-link" href="index.html">← Volver al tablón</a>
+<header class="nav">
+  <a class="marca" href="index.html">
+    <span class="emblema"><img src="assets/ui/die-marca.svg" width="23" height="23" alt=""></span>
+    <span><strong>El Comité de Sangre Fría</strong><small>D&amp;D / ONE-SHOT</small></span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="index.html"><img src="assets/ui/book.svg" width="16" height="16" alt="">Aventura</a>
+    <a href="personajes.html"><img src="assets/ui/people.svg" width="16" height="16" alt="">Personajes</a>
+    <a href="mapa.html" class="activa" aria-current="page"><img src="assets/ui/map-activo.svg" width="16" height="16" alt="">Mapa</a>
+  </nav>
+  <div class="sistema"><span><img src="assets/ui/spark.svg" width="14" height="14" alt="">D&amp;D 5E</span></div>
+</header>
 
-  <header class="hero" style="padding-top: 12px;">
-    <p class="eyebrow">El mundo</p>
-    <h1 style="font-size: clamp(28px, 5vw, 46px);">El mapa</h1>
-  </header>
+<div class="cuerpo">
+  <main class="principal">
+    <header class="intro">
+      <p class="antetitulo"><img src="assets/ui/spark-seccion.svg" width="15" height="15" alt="">03 / El mundo</p>
+      <h1>El mapa</h1>
+      <p>La región donde transcurre la oneshot. Tocá un número o un nombre para ubicarlo.</p>
+    </header>
 
-  <div class="map-frame">
-    <img src="assets/map.png" alt="Mapa de la región donde transcurre la oneshot">
-  </div>
-  <p class="map-caption">EDITAR — pie de foto o leyenda del mapa</p>
+    <div class="mapa">
+      <img src="assets/map.png" width="1536" height="1024" style="height:auto" alt="Mapa de la región donde transcurre la oneshot">
+      <!-- Marcadores: left y top van en porcentaje de la imagen -->
+      <button type="button" class="marcador" data-lugar="1" style="left:26.2%;top:18.5%" aria-label="Torre del Vigía">01</button>
+      <button type="button" class="marcador" data-lugar="2" style="left:38.5%;top:15%" aria-label="Bosque de Sombras">02</button>
+      <button type="button" class="marcador" data-lugar="3" style="left:58%;top:8.5%" aria-label="Montes Helados">03</button>
+      <button type="button" class="marcador" data-lugar="4" style="left:82%;top:17.5%" aria-label="Lago Cristalino">04</button>
+      <button type="button" class="marcador" data-lugar="5" style="left:93%;top:33%" aria-label="Aldea del Este">05</button>
+      <button type="button" class="marcador" data-lugar="6" style="left:31.5%;top:45%" aria-label="Llanuras de Viento">06</button>
+      <button type="button" class="marcador" data-lugar="7" style="left:59.5%;top:43%" aria-label="Ciudad de Aldur">07</button>
+      <button type="button" class="marcador" data-lugar="8" style="left:74.5%;top:45%" aria-label="Bosque Esmeralda">08</button>
+      <button type="button" class="marcador" data-lugar="9" style="left:22.5%;top:66%" aria-label="Puerto de Marea">09</button>
+      <button type="button" class="marcador" data-lugar="10" style="left:39%;top:61%" aria-label="Desierto de los Susurros">10</button>
+      <button type="button" class="marcador" data-lugar="11" style="left:68%;top:72%" aria-label="Montaña del Fuego">11</button>
+    </div>
 
-  <a class="back-link" href="index.html">← Volver al tablón</a>
+    <p class="nota"><img src="assets/ui/map-nota.svg" width="19" height="19" alt=""><strong>Leyenda</strong><span>EDITAR — pie de foto o leyenda del mapa</span><a href="assets/map.png" target="_blank">Ver el original</a></p>
+  </main>
 
+  <aside class="lateral">
+    <section class="dados" data-raiz="" aria-label="Mesa de dados"></section>
+    <section class="panel">
+      <p class="antetitulo">Leyenda</p>
+      <h2>Localizaciones</h2>
+      <ol class="lugares">
+        <li><button type="button" data-lugar="1"><span>01</span>Torre del Vigía</button></li>
+        <li><button type="button" data-lugar="2"><span>02</span>Bosque de Sombras</button></li>
+        <li><button type="button" data-lugar="3"><span>03</span>Montes Helados</button></li>
+        <li><button type="button" data-lugar="4"><span>04</span>Lago Cristalino</button></li>
+        <li><button type="button" data-lugar="5"><span>05</span>Aldea del Este</button></li>
+        <li><button type="button" data-lugar="6"><span>06</span>Llanuras de Viento</button></li>
+        <li><button type="button" data-lugar="7"><span>07</span>Ciudad de Aldur</button></li>
+        <li><button type="button" data-lugar="8"><span>08</span>Bosque Esmeralda</button></li>
+        <li><button type="button" data-lugar="9"><span>09</span>Puerto de Marea</button></li>
+        <li><button type="button" data-lugar="10"><span>10</span>Desierto de los Susurros</button></li>
+        <li><button type="button" data-lugar="11"><span>11</span>Montaña del Fuego</button></li>
+      </ol>
+    </section>
+  </aside>
 </div>
+
+<footer class="pie">
+  <span class="pie-marca"><img src="assets/ui/spark.svg" width="14" height="14" alt="">El Comité de Sangre Fría</span>
+  <span class="pie-nota">Preparado para la mesa · EDITAR nombre del director de juego</span>
+  <span class="pie-pagina">03 / 03  ·  Mapa</span>
+</footer>
+
+<script src="dados.js"></script>
+<script>
+// Une cada marcador del mapa con su nombre en la lista
+const lugares = document.querySelectorAll('[data-lugar]');
+lugares.forEach(b => b.addEventListener('click', () => {
+  const ya = b.classList.contains('activo');
+  lugares.forEach(o => o.classList.toggle('activo', !ya && o.dataset.lugar === b.dataset.lugar));
+}));
+</script>
 </body>
 </html>

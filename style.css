@@ -59,7 +59,7 @@ h1,h2,h3{font-variant-numeric:lining-nums;font-family:var(--titulo);font-weight:
 .panel>h2+p{margin-top:8px}
 .pie{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:12px 48px;background:var(--barra);border-top:1px solid var(--linea)}
 .pie-marca{display:flex;align-items:center;gap:9px;font:700 18px/22px var(--titulo)}
-.pie-nota{font-size:12px;color:var(--texto-3)}
+.pie-nota{text-align:center;line-height:19px;font-size:12px;color:var(--texto-3)}
 .pie-nota strong{font-weight:600;color:var(--texto-2)}
 .pie-pagina{font:500 10px/12px var(--dato);letter-spacing:1.3px;text-transform:uppercase;color:var(--texto-3);white-space:pre}
 
@@ -226,6 +226,7 @@ h1,h2,h3{font-variant-numeric:lining-nums;font-family:var(--titulo);font-weight:
   .cabecera{grid-template-columns:150px minmax(0,1fr);gap:20px}
   .cabecera .combate{grid-column:1/-1}
   .pie{flex-wrap:wrap}
+  .pie-nota{text-align:left}
 }
 @media (max-width:560px){
   .nav,.pie{padding-left:16px;padding-right:16px}

@@ -120,6 +120,23 @@ h1,h2,h3{font-variant-numeric:lining-nums;font-family:var(--titulo);font-weight:
 .puntuaciones small{font-size:9px;line-height:11px;color:var(--texto-3)}
 .ficha-datos .ficha-arma{margin-top:auto;padding-top:11px;border-top:1px solid var(--linea);font-size:11px;line-height:16px;color:var(--acento)}
 
+.sellada{background:var(--hundido)}
+.sellada:hover{border-color:var(--linea)}
+.sellada h2{color:var(--texto-3);letter-spacing:.1em}
+.sellada .antetitulo{color:var(--texto-3)}
+.sellada .ficha-datos>p:last-child{font-style:italic}
+.recien{animation:revelar 1.4s ease-out}
+@keyframes revelar{from{filter:brightness(0);border-color:var(--acento)}60%{border-color:var(--acento)}}
+.palabra{gap:10px;padding:20px;background:var(--panel-dados);border-color:#4b3544}
+.palabra:hover{border-color:#4b3544}
+.palabra p:not(.antetitulo){font-size:13px;line-height:20px}
+.palabra label{margin-top:4px;font-weight:600;font-size:13px;color:var(--texto)}
+.palabra input{width:100%;height:42px;padding:0 12px;background:var(--hundido);border:1px solid var(--linea-fuerte);border-radius:5px;font:500 16px/20px var(--dato);color:var(--texto)}
+.palabra .boton:disabled{opacity:.6;cursor:default}
+.palabra-estado{min-height:20px;color:var(--acento)}
+.sellar{margin-top:auto;align-self:flex-start;font-size:12px;text-decoration:underline;color:var(--texto-3)}
+.sellar:hover{color:var(--texto)}
+
 /* ---------- Ficha completa ---------- */
 .volver{justify-self:start;font-weight:600;font-size:13px}
 .volver:hover{color:var(--acento)}

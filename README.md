@@ -10,6 +10,8 @@ Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&
 ├── mapa.html             → mapa con marcadores y lista de lugares
 ├── style.css             → estilos compartidos (paleta en :root)
 ├── dados.js              → mesa de dados, compartida por todas las páginas
+├── revelar.js            → abre a los aventureros sellados
+├── ocultos/              → datos cifrados de esos aventureros
 ├── assets/
 │   ├── portada.jpg       → imagen de la portada
 │   ├── pj1.jpg … pj5.jpg → retratos
@@ -23,6 +25,12 @@ Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&
 
 - **Aventura:** en `index.html` faltan el gancho de la partida y la fecha (marcados con `EDITAR`).
 - **Personajes:** los cinco son de nivel 3, con reglas de D&D 5e (2014): conjunto estándar de características y PG promedio. Si cambiás un nombre o un dato, actualizalo en su ficha, en su tarjeta de `personajes.html` y en el tablón de `index.html`.
+
+## Aventureros sellados
+
+Los personajes 6, 7 y 8 aparecen como siluetas en `personajes.html`. Su nombre, retrato y ficha están cifrados en `ocultos/` y solo se abren con la palabra clave que da quien dirige, escrita en la página o dentro de un enlace (`personajes.html#clave=…`). Cada navegador recuerda a los que ya reveló.
+
+Las palabras clave no están en el repositorio.
 
 ## Reemplazar los retratos
 

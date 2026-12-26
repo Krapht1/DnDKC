@@ -27,7 +27,7 @@
     <header class="intro">
       <p class="antetitulo"><img src="assets/ui/spark-seccion.svg" width="15" height="15" alt="">02 / El grupo</p>
       <h1>Fichas de personaje</h1>
-      <p>Cinco desconocidos de nivel 3. Elegí uno para abrir su ficha completa.</p>
+      <p>Cinco desconocidos de nivel 3. Elegí uno para abrir su ficha completa. Otros tres esperan en algún lugar de la partida.</p>
     </header>
 
     <div class="fichas">
@@ -121,6 +121,43 @@
         </div>
       </a>
 
+      <article class="ficha sellada" data-oculto="6">
+        <div class="ficha-retrato"><span class="etiqueta">PJ / 06</span><img src="assets/oculto-6.jpg" alt="Silueta de un aventurero desconocido"></div>
+        <div class="ficha-datos">
+          <p class="antetitulo">Raza y clase desconocidas</p>
+          <h2>? ? ?</h2>
+          <p>Este aventurero aún no ha sido revelado.</p>
+        </div>
+      </article>
+
+      <article class="ficha sellada" data-oculto="7">
+        <div class="ficha-retrato"><span class="etiqueta">PJ / 07</span><img src="assets/oculto-7.jpg" alt="Silueta de un aventurero desconocido"></div>
+        <div class="ficha-datos">
+          <p class="antetitulo">Raza y clase desconocidas</p>
+          <h2>? ? ?</h2>
+          <p>Este aventurero aún no ha sido revelado.</p>
+        </div>
+      </article>
+
+      <article class="ficha sellada" data-oculto="8">
+        <div class="ficha-retrato"><span class="etiqueta">PJ / 08</span><img src="assets/oculto-8.jpg" alt="Silueta de un aventurero desconocido"></div>
+        <div class="ficha-datos">
+          <p class="antetitulo">Raza y clase desconocidas</p>
+          <h2>? ? ?</h2>
+          <p>Este aventurero aún no ha sido revelado.</p>
+        </div>
+      </article>
+
+      <form class="ficha palabra">
+        <p class="antetitulo">Aventureros sellados</p>
+        <h2>¿Encontraron a alguien?</h2>
+        <p>Cuando se crucen con uno en la partida, Lord Krapht les va a dar una palabra clave.</p>
+        <label for="palabra">Palabra clave</label>
+        <input id="palabra" name="palabra" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="boton" type="submit">Revelar</button>
+        <p class="palabra-estado" role="status"></p>
+        <button class="sellar" type="button" hidden>Volver a sellarlos en este navegador</button>
+      </form>
     </div>
   </main>
 
@@ -141,5 +178,46 @@
 </footer>
 
 <script src="dados.js"></script>
+<script src="revelar.js"></script>
+<script>
+const formulario = document.querySelector('.palabra');
+const estado = formulario.querySelector('.palabra-estado');
+const sellar = formulario.querySelector('.sellar');
+
+async function mostrar(n, conEfecto) {
+  const pj = await Revelar.revelado(n);
+  const tarjeta = document.querySelector(`[data-oculto="${n}"]`);
+  if (!pj || !tarjeta) return;
+  const molde = document.createElement('template');
+  molde.innerHTML = pj.card.replace('%IMG%', pj.img);
+  const nueva = molde.content.firstElementChild;
+  if (conEfecto) nueva.classList.add('recien');
+  tarjeta.replaceWith(nueva);
+  sellar.hidden = false;
+  if (conEfecto) nueva.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return pj;
+}
+async function intentar(texto) {
+  const boton = formulario.querySelector('[type=submit]');
+  boton.disabled = true; estado.textContent = 'Buscando…';
+  try {
+    const n = await Revelar.probar(texto);
+    if (n) {
+      const pj = await mostrar(n, true);
+      estado.textContent = `${pj.n} se une a la historia.`;
+      formulario.reset();
+    } else estado.textContent = 'Nadie responde a esa palabra.';
+  } catch { estado.textContent = 'No se pudo abrir. Revisá la conexión y probá de nuevo.'; }
+  boton.disabled = false;
+}
+formulario.addEventListener('submit', e => { e.preventDefault(); intentar(formulario.palabra.value); });
+sellar.addEventListener('click', () => Revelar.sellar());
+
+(async () => {
+  await Promise.all(Revelar.NUMEROS.map(n => mostrar(n)));
+  const clave = new URLSearchParams(location.hash.slice(1)).get('clave');
+  if (clave) { history.replaceState(null, '', location.pathname); intentar(clave); }
+})();
+</script>
 </body>
 </html>

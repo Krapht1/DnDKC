@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventurero sellado — Ficha</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="marca" href="../index.html">
+    <span class="emblema"><img src="../assets/ui/die-marca.svg" width="23" height="23" alt=""></span>
+    <span><strong>El Comité de Sangre Fría</strong><small>D&amp;D / ONE-SHOT</small></span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="../index.html"><img src="../assets/ui/book.svg" width="16" height="16" alt="">Aventura</a>
+    <a href="../personajes.html" class="activa" aria-current="page"><img src="../assets/ui/people-activo.svg" width="16" height="16" alt="">Personajes</a>
+    <a href="../mapa.html"><img src="../assets/ui/map.svg" width="16" height="16" alt="">Mapa</a>
+  </nav>
+  <div class="sistema"><span><img src="../assets/ui/spark.svg" width="14" height="14" alt="">D&amp;D 5E</span></div>
+</header>
+
+<div class="cuerpo">
+  <main class="principal">
+    <a class="volver" href="../personajes.html">← Volver a los personajes</a>
+    <header class="intro">
+      <h1>? ? ?</h1>
+      <p>Este aventurero aún no ha sido revelado.</p>
+    </header>
+  </main>
+
+  <aside class="lateral">
+    <section class="dados" data-raiz="../" aria-label="Mesa de dados"></section>
+
+  </aside>
+</div>
+
+<footer class="pie">
+  <span class="pie-marca"><img src="../assets/ui/spark.svg" width="14" height="14" alt="">El Comité de Sangre Fría</span>
+  <span class="pie-nota">Una oneshot de la mesa <strong>Khaotic Oaths</strong> · Dirige: <strong>Lord Krapht</strong><br>Powered by <strong>Krapht Corner</strong></span>
+  <span class="pie-pagina">02 / 03  ·  Ficha</span>
+</footer>
+
+<script src="../dados.js"></script>
+<script src="../revelar.js" data-raiz="../"></script>
+<script>
+(async () => {
+  const n = +new URLSearchParams(location.search).get('pj');
+  const pj = Revelar.NUMEROS.includes(n) && await Revelar.revelado(n);
+  if (!pj) return;
+  document.title = `${pj.n} — Ficha`;
+  document.querySelector('main').innerHTML = pj.main.replace('%IMG%', pj.img);
+  document.querySelector('.pie-pagina').textContent = `02 / 03  ·  Ficha ${n}`;
+})();
+</script>
+</body>
+</html>

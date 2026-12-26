@@ -21,7 +21,7 @@ Landing, fichas de personaje, mapa y mesa de dados para una sesión única de D&
 
 ## Editar contenido
 
-- **Aventura:** en `index.html` faltan el gancho de la partida y la fecha (marcados con `EDITAR`). El nombre de quien dirige está en el pie de todas las páginas.
+- **Aventura:** en `index.html` faltan el gancho de la partida y la fecha (marcados con `EDITAR`).
 - **Personajes:** los cinco son de nivel 3, con reglas de D&D 5e (2014): conjunto estándar de características y PG promedio. Si cambiás un nombre o un dato, actualizalo en su ficha, en su tarjeta de `personajes.html` y en el tablón de `index.html`.
 
 ## Reemplazar los retratos
